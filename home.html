@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Suzhou - Home</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <div class="nav-logo">Discover <span>Suzhou</span></div>
+            <div class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="culture.html">Culture</a></li>
+                <li><a href="travel.html">Travel</a></li>
+                <li><a href="index.html" class="nav-back">Welcome</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="carousel-section">
+        <div class="carousel">
+            <div class="carousel-slides" id="carouselSlides">
+                <div class="carousel-slide">
+                    <img src="./images/banner.png" alt="Suzhou Water Town">
+                </div>
+                <div class="carousel-slide">
+                    <img src="./images/banner1.png" alt="Suzhou Gardens">
+                </div>
+                <div class="carousel-slide">
+                    <img src="./images/banner2.png" alt="Suzhou Silk">
+                </div>
+                <div class="carousel-slide">
+                    <img src="./images/banner3.png" alt="Suzhou Modern">
+                </div>
+            </div>
+            <div class="carousel-arrow prev" onclick="changeSlide(-1)">&#10094;</div>
+            <div class="carousel-arrow next" onclick="changeSlide(1)">&#10095;</div>
+            <div class="carousel-dots">
+                <div class="carousel-dot active" onclick="goToSlide(0)"></div>
+                <div class="carousel-dot" onclick="goToSlide(1)"></div>
+                <div class="carousel-dot" onclick="goToSlide(2)"></div>
+                <div class="carousel-dot" onclick="goToSlide(3)"></div>
+            </div>
+        </div>
+    </div>
+    <div class="section">
+        <div class="section-header">
+            <h2>Welcome to Suzhou</h2>
+            <p>A city that has captivated visitors for millennia with its exquisite gardens, tranquil waterways, and rich cultural heritage</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="intro-grid">
+            <div class="intro-image">
+                <img src="./images/1.png" alt="Suzhou Scenery">
+            </div>
+            <div class="intro-text">
+                <h3>A Paradise on Earth</h3>
+                <p>Suzhou, located in the heart of the Yangtze River Delta, is one of China's most enchanting cities. Founded in 514 BC, it has been celebrated for over two millennia as a center of art, commerce, and natural beauty. The ancient Chinese proverb says, "Up above there is heaven; down below there are Suzhou and Hangzhou."</p>
+                <p>Today, Suzhou seamlessly blends its UNESCO-listed classical gardens and ancient water towns with cutting-edge innovation, making it one of China's most livable and dynamic cities.</p>
+            </div>
+        </div>
+    </div>
+    <div class="parallax-banner">
+        <div class="parallax-banner-bg"></div>
+        <div class="parallax-banner-overlay"></div>
+        <div class="parallax-banner-content">
+            <h2>A City Like No Other</h2>
+            <p>Where every stone tells a story, every garden is a masterpiece, and every canal reflects centuries of Chinese civilization at its finest.</p>
+        </div>
+    </div>
+    <div class="section">
+        <div class="section-header">
+            <h2>Explore Suzhou</h2>
+            <p>Discover the many facets of this extraordinary city through its history, culture, and attractions</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-card-img">
+                    <img src="./images/2.png" alt="History">
+                </div>
+                <div class="feature-card-body">
+                    <h3>Ancient History</h3>
+                    <p>From the Kingdom of Wu to the Ming Dynasty golden age, trace 2,500 years of Suzhou's remarkable past through its monuments and legends.</p>
+                    <a href="history.html" class="feature-link">Learn More &#8594;</a>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card-img">
+                    <img src="./images/3.png" alt="Culture">
+                </div>
+                <div class="feature-card-body">
+                    <h3>Living Culture</h3>
+                    <p>Experience Kunqu opera, silk embroidery, Pingtan storytelling, and the art of classical Chinese garden design at its peak.</p>
+                    <a href="culture.html" class="feature-link">Learn More &#8594;</a>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card-img">
+                    <img src="./images/4.png" alt="Gardens">
+                </div>
+                <div class="feature-card-body">
+                    <h3>Classical Gardens</h3>
+                    <p>Nine UNESCO World Heritage gardens showcase the pinnacle of Chinese landscape architecture — each a world within a world.</p>
+                    <a href="culture.html" class="feature-link">Learn More &#8594;</a>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card-img">
+                    <img src="./images/5.png" alt="Travel">
+                </div>
+                <div class="feature-card-body">
+                    <h3>Travel Guide</h3>
+                    <p>Plan your perfect visit with our guide to the best attractions, water towns, culinary delights, and hidden gems of Suzhou.</p>
+                    <a href="travel.html" class="feature-link">Learn More &#8594;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-brand">Discover <span>Suzhou</span></div>
+        <div class="footer-divider"></div>
+        <p class="footer-copy"><a href="mailto:i25031513@student.newinti.edu.my">i25031513@student.newinti.edu.my</a></p>
+    </footer>
+    <script>
+        var currentSlide = 0;
+        var totalSlides = 4;
+        var autoPlayTimer;
+        function updateCarousel() {
+            document.getElementById('carouselSlides').style.transform = 'translateX(-' + (currentSlide * 25) + '%)';
+            var dots = document.querySelectorAll('.carousel-dot');
+            for (var i = 0; i < dots.length; i++) {
+                dots[i].classList.remove('active');
+            }
+            dots[currentSlide].classList.add('active');
+        }
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            updateCarousel();
+            resetAutoPlay();
+        }
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+            resetAutoPlay();
+        }
+        function resetAutoPlay() {
+            clearInterval(autoPlayTimer);
+            autoPlayTimer = setInterval(function() { changeSlide(1); }, 5000);
+        }
+        autoPlayTimer = setInterval(function() { changeSlide(1); }, 5000);
+    </script>
+</body>
+</html>
